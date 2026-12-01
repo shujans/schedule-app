@@ -41,7 +41,7 @@
       }
       button{font-family:inherit;cursor:pointer}
       .app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-      .wrap{width:94%;max-width:1280px;margin:0 auto;padding:6px 10px 6px;height:100%;display:flex;flex-direction:column;min-height:0;gap:5px}
+      .wrap{width:94%;max-width:1280px;margin:0 auto;padding:6px 10px 6px;height:100%;display:flex;flex-direction:column;min-height:0;gap:5px;overflow-y:auto}
 
       /* Header — one compact line */
       .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;min-height:0}
@@ -232,9 +232,57 @@
       .panel.big .yn-label,.panel.big .why-label{font-size:clamp(11px,1.7vh,13px)}
       .panel.big .chk,.panel.big .yn-btn,.panel.big .rsn-btn{font-size:clamp(11px,1.7vh,14px);height:clamp(22px,3.6vh,30px)}
       .panel.big .chk .box{width:13px;height:13px;font-size:11px}
+
+      /* Link Tracker — simple */
+      .tracker{flex:none;border:1.5px solid rgba(56,189,248,.55);border-radius:12px;background:linear-gradient(180deg,rgba(8,80,190,.30),rgba(2,8,30,.72));box-shadow:0 0 14px rgba(14,165,233,.22), inset 0 0 16px rgba(37,99,235,.10);padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+      .tr-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .tr-title{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:clamp(13px,2vh,17px);text-transform:uppercase;letter-spacing:.4px}
+      .tr-sub{font-weight:700;font-size:12px;color:#7dd3fc}
+      .tr-clear{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.20);color:#c9c9da;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+      .tr-count{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+      .tr-count input{width:64px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.20);border-radius:8px;color:var(--ink);padding:5px 8px;font-family:inherit;font-size:14px;font-weight:700;outline:none;text-align:center}
+      .tr-count input:focus{border-color:#38bdf8}
+      .tr-fields{display:flex;flex-direction:column;gap:5px}
+      .tr-field{display:flex;align-items:center;gap:8px}
+      .tr-field label{flex:none;width:52px;font-size:13px;font-weight:700;color:#7dd3fc;white-space:nowrap}
+      .tr-field input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.20);border-radius:8px;color:var(--ink);padding:6px 9px;font-family:inherit;font-size:13px;font-weight:600;outline:none}
+      .tr-field input:focus{border-color:#38bdf8}
+      .tr-field input::placeholder{color:#8b8ba3}
+      .tr-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .tr-assign{flex:none;background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff;border:none;border-radius:9px;padding:7px 18px;font-weight:800;font-size:14px;box-shadow:0 0 12px rgba(168,85,247,.4)}
+      .tr-hint{font-size:12px;color:var(--muted);font-weight:600;line-height:1.25}
+      .tr-plan{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.10);padding-top:8px}
+      .tr-plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      .tr-plan-head b{font-size:13.5px}
+      .tr-copy-all{background:rgba(46,230,107,.14);border:1px solid rgba(46,230,107,.6);color:#b9ffd2;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700}
+      .tr-link-block{display:flex;flex-direction:column;gap:2px}
+      .tr-link-title{font-size:13px;font-weight:800;color:#7dd3fc;word-break:break-all}
+      .tr-plan-line{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#e8e8f2;word-break:break-all;line-height:1.45;padding:3px 6px;border-radius:8px;border:1px solid transparent}
+      .tr-plan-line b{color:#fff}
+      .tr-plan-note{font-size:12px;font-weight:700;color:#fde68a}
+      .tr-row-hint{flex:none;font-size:clamp(11px,1.6vh,13px);font-weight:800;color:#7dd3fc;white-space:nowrap}
+      .panel.big .tr-row-hint{font-size:clamp(12px,1.9vh,15px)}
+
+      /* Page tabs — Schedule / Distribution */
+      .pagetabs{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+      .pagetab{height:clamp(34px,5.6vh,46px);border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-family:"Archivo",sans-serif;font-style:italic;font-weight:800;font-size:clamp(13px,2.2vh,17px);text-transform:uppercase;letter-spacing:.5px}
+      .pagetab[aria-selected="true"]{background:linear-gradient(160deg,rgba(168,85,247,.35),rgba(37,99,235,.32));border-color:#c084fc;box-shadow:0 0 14px rgba(168,85,247,.4)}
+      body[data-page="dist"] .pcard,body[data-page="dist"] .tabs,body[data-page="dist"] .view-note,body[data-page="dist"] .layout{display:none}
+      body[data-page="schedule"] .tracker{display:none}
+      /* Plan line actions — copy + submit tick */
+      .tr-line-text{flex:1;min-width:0}
+      .tr-line-text b{color:#fff}
+      .tr-copy-one{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid rgba(125,211,252,.5);background:rgba(56,189,248,.12);color:#7dd3fc;padding:0}
+      .tr-copy-one svg{width:14px;height:14px;display:block}
+      .tr-copy-one.copied{border-color:rgba(46,230,107,.7);background:rgba(46,230,107,.15);color:#b9ffd2}
+      .tr-tick{flex:none;height:26px;min-width:26px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#c9c9da;font-size:12px;font-weight:800;white-space:nowrap}
+      .tr-tick.done{background:var(--live);border-color:var(--live);color:#04140a}
+      .tr-plan-line.submitted{background:linear-gradient(90deg,rgba(22,163,74,.42),rgba(46,230,107,.18));border-color:#2ee66b}
+      .tr-plan-line.submitted .tr-line-text{color:#ecfdf5}
+      .tr-plan-line.submitted .tr-copy-one{opacity:.35}
     </style>
   </head>
-  <body>
+  <body data-page="schedule">
     <div class="app">
       <div class="wrap">
         <div class="head">
@@ -245,6 +293,11 @@
           </div>
         </div>
 
+        <nav class="pagetabs" aria-label="Pages">
+          <button type="button" class="pagetab" id="ptabSchedule" aria-selected="true">Schedule</button>
+          <button type="button" class="pagetab" id="ptabDist" aria-selected="false">Distribution</button>
+        </nav>
+
         <section class="pcard" aria-label="Progress">
           <div class="p-group"><span class="p-label">Today</span><div class="p-track"><i id="pTodayBar"></i></div><span class="p-pct" id="pTodayPct">–</span></div>
           <div class="p-group"><span class="p-label">Week</span><div class="p-track"><i id="pWeekBar"></i></div><span class="p-pct" id="pWeekPct">–</span></div>
@@ -254,6 +307,24 @@
 
         <nav class="tabs" role="tablist" aria-label="Sessions" id="tabs"></nav>
         <p class="view-note" id="viewNote"></p>
+
+        <section class="tracker" id="tracker" aria-label="Link Tracker">
+          <div class="tr-head">
+            <span class="tr-title">Link Tracker</span>
+            <span class="tr-sub">Today's Link Distribution</span>
+            <button type="button" class="tr-clear" id="trClearPlan">Clear</button>
+          </div>
+          <div class="tr-count">
+            <label for="trCount">How many links today?</label>
+            <input id="trCount" type="number" min="1" max="4" value="2" />
+          </div>
+          <div class="tr-fields" id="trFields"></div>
+          <div class="tr-actions">
+            <button type="button" class="tr-assign" id="trAssignBtn">Distribute</button>
+            <span class="tr-hint" id="trHint">Add the links, then distribute — each link visits each group once a day.</span>
+          </div>
+          <div class="tr-plan" id="trPlan" style="display:none"></div>
+        </section>
 
         <div class="layout">
           <main id="panels"></main>
@@ -301,12 +372,12 @@
       function tipFor(st){if(st.eligible===0)return "All closed / no session — nothing counts against you.";var pct=(st.done/st.eligible)*100;if(pct>=100)return "Perfect day — keep the streak going.";if(st.noTime>0&&st.noTime*2>st.misses)return "Most misses are 'No time' — submit 5 min early.";if(st.closed>=3)return st.closed+" groups closed today — excluded from score.";if(pct<50){var worst=1;for(var s=2;s<=4;s++)if(st.missSess[s]>st.missSess[worst])worst=s;return "Session "+worst+" has most misses — focus there.";}return (st.eligible-st.done)+" groups left — finish live session first.";}
       function checksHTML(sessNum,kind,idx){var key=sessNum+"-"+kind+"-"+idx;var c=CHECKS[key]||{link:null,reason:null,eng:false,done:false};var enabled=c.link==="yes";var linkBtns='<span class="yn"><span class="yn-label">Link submitted?</span><button type="button" class="yn-btn yes'+(c.link==="yes"?" sel":"")+'" data-key="'+key+'" data-val="yes">Yes</button><button type="button" class="yn-btn no'+(c.link==="no"?" sel":"")+'" data-key="'+key+'" data-val="no">No</button></span>';function chk(i,label,on){return '<button type="button" class="chk'+(on?" on":"")+'" data-key="'+key+'" data-i="'+i+'"'+(enabled?"":" disabled")+'><span class="box">'+(on?"✓":"")+'</span>'+label+'</button>';}var reasonHTML="";if(c.link==="no"){function rsn(val,label){return '<button type="button" class="rsn-btn r-'+val+(c.reason===val?" sel":"")+'" data-key="'+key+'" data-reason="'+val+'">'+label+'</button>';}reasonHTML='<span class="why"><span class="why-label">Why?</span>'+rsn("notime","No time")+rsn("closed","Group closed")+'</span>';}return '<div class="checks">'+linkBtns+chk(1,"Engaged all?",c.eng)+chk(2,"Done posted?",c.done)+reasonHTML+'</div>';}
       document.getElementById("panels").addEventListener("click",function(e){var el=e.target;var ynBtn=null,chkBtn=null,rsnBtn=null;while(el&&el.id!=="panels"){if(el.classList&&el.classList.contains("yn-btn"))ynBtn=el;if(el.classList&&el.classList.contains("chk"))chkBtn=el;if(el.classList&&el.classList.contains("rsn-btn"))rsnBtn=el;el=el.parentElement;}if(ynBtn){var c1=getCheck(ynBtn.getAttribute("data-key"));var val=ynBtn.getAttribute("data-val");if(c1.link!==val){c1.link=val;if(val==="no"){c1.eng=false;c1.done=false;}if(val==="yes"){c1.reason=null;}}saveStore();render();return;}if(rsnBtn){var c3=getCheck(rsnBtn.getAttribute("data-key"));if(c3.link!=="no")return;c3.reason=rsnBtn.getAttribute("data-reason");saveStore();render();return;}if(chkBtn){if(chkBtn.disabled)return;var c2=getCheck(chkBtn.getAttribute("data-key"));if(c2.link!=="yes")return;if(chkBtn.getAttribute("data-i")==="1")c2.eng=!c2.eng;else c2.done=!c2.done;saveStore();render();}});
-      function rowHTML(name,slot,sessNum,now,kind,idx){var c=CHECKS[sessNum+"-"+kind+"-"+idx];var isComplete=!!(c&&c.link==="yes"&&c.eng&&c.done);var isMissed=!!(c&&c.link==="no"&&(c.reason==="notime"||c.reason==="closed"));var skipCls=isComplete?" complete":isMissed?" missed":(c&&c.link==="no")?" skipped":"";if(!slot){return '<div class="row none-row'+skipCls+'"><div class="main"><div class="gname">'+name+'</div><div class="status"><span class="sdot"></span><span class="stxt">No session</span></div></div>'+checksHTML(sessNum,kind,idx)+'<div class="pill none">No Session '+sessNum+'</div></div>';}var st=rowState(slot[0],slot[1],now);var statusText,cls;if(st.state==="live"){cls="live";statusText="LIVE · "+fmtDur(st.left)+" left";}else if(st.state==="upcoming"){cls="upcoming";statusText="In "+fmtDur(st.inMin);}else{cls="ended";statusText="Ended";}return '<div class="row '+cls+skipCls+'"><div class="main"><div class="gname">'+name+'</div><div class="status"><span class="sdot"></span><span class="stxt">'+statusText+'</span></div></div>'+checksHTML(sessNum,kind,idx)+'<div class="pill" style="background:'+START_COLORS[slot[0]]+'"><span class="sess">S'+sessNum+'</span>'+slot[0]+' → '+slot[1]+'</div><div class="bar"><i style="width:'+st.pct.toFixed(1)+'%"></i></div></div>';}
+      function rowHTML(name,slot,sessNum,now,kind,idx){var c=CHECKS[sessNum+"-"+kind+"-"+idx];var isComplete=!!(c&&c.link==="yes"&&c.eng&&c.done);var isMissed=!!(c&&c.link==="no"&&(c.reason==="notime"||c.reason==="closed"));var skipCls=isComplete?" complete":isMissed?" missed":(c&&c.link==="no")?" skipped":"";if(!slot){return '<div class="row none-row'+skipCls+'"><div class="main"><div class="gname">'+name+'</div><div class="status"><span class="sdot"></span><span class="stxt">No session</span></div></div>'+checksHTML(sessNum,kind,idx)+'<div class="pill none">No Session '+sessNum+'</div></div>';}var st=rowState(slot[0],slot[1],now);var statusText,cls;if(st.state==="live"){cls="live";statusText="LIVE · "+fmtDur(st.left)+" left";}else if(st.state==="upcoming"){cls="upcoming";statusText="In "+fmtDur(st.inMin);}else{cls="ended";statusText="Ended";}return '<div class="row '+cls+skipCls+'"><div class="main"><div class="gname">'+name+'</div><div class="status"><span class="sdot"></span><span class="stxt">'+statusText+'</span></div>'+trRowHint(sessNum,kind,idx)+'</div>'+checksHTML(sessNum,kind,idx)+'<div class="pill" style="background:'+START_COLORS[slot[0]]+'"><span class="sess">S'+sessNum+'</span>'+slot[0]+' → '+slot[1]+'</div><div class="bar"><i style="width:'+st.pct.toFixed(1)+'%"></i></div></div>';}
       function panelHTML(kind,title,names,slots,sessNum,now){var liveCount=0,total=0;slots.forEach(function(sl){if(sl){total++;if(rowState(sl[0],sl[1],now).state==="live")liveCount++;}});var rows=names.map(function(nm,i){return rowHTML(nm,slots[i],sessNum,now,kind,i);}).join("");return '<section class="panel '+kind+'"><div class="panel-top"><span class="panel-head">'+title+'</span><span class="panel-count"><b>'+liveCount+'</b> of '+total+' live</span></div><div class="rows">'+rows+'</div></section>';}
       function pad(x){return(x<10?"0":"")+x;}
       function clockStr(d){var h12=d.h%12;if(h12===0)h12=12;return h12+":"+pad(d.m)+":"+pad(d.s)+" "+(d.h>=12?"PM":"AM");}
       function render(){
-        var d=dhakaNow();var dk=dhakaKey(0);if(dk!==todayKey){todayKey=dk;if(!store[todayKey])store[todayKey]={};CHECKS=store[todayKey];}
+        var d=dhakaNow();var dk=dhakaKey(0);if(dk!==todayKey){todayKey=dk;if(!store[todayKey])store[todayKey]={};CHECKS=store[todayKey];planToday=planStore[todayKey]||null;document.getElementById("trCount").value=planToday?planToday.links.length:2;renderFields();if(planToday)document.getElementById("trFields").querySelectorAll("input").forEach(function(inp,i){inp.value=planToday.links[i]||"";});renderPlan();}
         var act=activeSession(d.min);if(!manual)selected=act;if(selected===null)selected=act;
         document.getElementById("clock").textContent=clockStr(d);
         document.getElementById("liveBanner").textContent="Session "+act+" LIVE · "+WINDOWS[act];
@@ -334,6 +405,162 @@
         sideHTML+='</div>';document.getElementById("side").innerHTML=sideHTML;
         document.getElementById("wSess").textContent=act;var h12=d.h%12;if(h12===0)h12=12;document.getElementById("wClock").textContent=h12+":"+pad(d.m)+" "+(d.h>=12?"PM":"AM")+" · Dhaka";var liveNames=[];[["big",BIG],["small",SMALL]].forEach(function(pair){DATA[act][pair[0]].forEach(function(sl,i){if(sl&&rowState(sl[0],sl[1],d.min).state==="live")liveNames.push(pair[1][i]);});});document.getElementById("wLive").textContent=liveNames.length+" groups LIVE NOW";var size=document.documentElement.getAttribute("data-hatch-size");var shown=(size==="medium"&&liveNames.length>5)?liveNames.slice(0,5).join(" · ")+" · +"+(liveNames.length-5)+" more":liveNames.join(" · ");document.getElementById("wNames").textContent=shown;
       }
+      /* ---- Page tabs: Schedule / Distribution ---- */
+      var PAGE_KEY="engagement-page-v1";
+      var curPage="schedule";
+      try{var sp=localStorage.getItem(PAGE_KEY);if(sp==="dist"||sp==="schedule")curPage=sp;}catch(e){}
+      function showPage(p){
+        curPage=p;
+        try{localStorage.setItem(PAGE_KEY,p);}catch(e){}
+        document.body.setAttribute("data-page",p);
+        document.getElementById("ptabSchedule").setAttribute("aria-selected",p==="schedule"?"true":"false");
+        document.getElementById("ptabDist").setAttribute("aria-selected",p==="dist"?"true":"false");
+      }
+      document.getElementById("ptabSchedule").addEventListener("click",function(){showPage("schedule");});
+      document.getElementById("ptabDist").addEventListener("click",function(){showPage("dist");});
+      showPage(curPage);
+      /* ---- Link Tracker (simple) ---- */
+      var LS_PLAN="engagement-plan-v1";
+      var planStore={};
+      try{planStore=JSON.parse(localStorage.getItem(LS_PLAN)||"{}")||{};}catch(e){planStore={};}
+      var planToday=planStore[todayKey]||null; // {links:[url,...], bySession:{sess:{gi:li}}, byLink:[[{gi,sess}]]}
+      function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+      function savePlan(){planStore[todayKey]=planToday;try{localStorage.setItem(LS_PLAN,JSON.stringify(planStore));}catch(e){}}
+      function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+      function setHint(t){document.getElementById("trHint").textContent=t;}
+      function trCount(){var v=parseInt(document.getElementById("trCount").value,10);if(isNaN(v)||v<1)v=1;if(v>4)v=4;return v;}
+      function renderFields(){
+        var n=trCount();
+        var box=document.getElementById("trFields");
+        var old=[];
+        box.querySelectorAll("input").forEach(function(inp){old.push(inp.value);});
+        var html="";
+        for(var i=0;i<n;i++){
+          html+='<div class="tr-field"><label>Link '+(i+1)+'</label><input type="text" data-i="'+i+'" placeholder="Paste X link" value="'+esc(old[i]||"")+'" /></div>';
+        }
+        box.innerHTML=html;
+      }
+      function readLinks(){
+        var out=[];
+        document.getElementById("trFields").querySelectorAll("input").forEach(function(inp){var v=inp.value.trim();if(v)out.push(v);});
+        return out;
+      }
+      function buildPlan(links){
+        var n=links.length;
+        // N links use only the first N sessions (S1..SN): 3 links -> S1-S3
+        // only, Session 4 (12 AM) is used only with 4 links. Every link
+        // visits every group exactly once per day; with N<4 a link may
+        // appear in 2 groups in the same session (N sessions x 4 groups
+        // = 4N cells = 4N pairs). Mindshare Hub has no Session 4, so
+        // that cell stays empty.
+        var sym=shuffle(links.map(function(_,i){return i;})); // sym[symbol] = link index
+        var cols=[0].concat(shuffle([1,2,3])); // group order, Mindshare stays first
+        var rows=shuffle(links.map(function(_,i){return i;})); // first N sessions, shuffled
+        var bySession={};for(var s=1;s<=4;s++)bySession[s]={};
+        var byLink=[];for(var li=0;li<n;li++)byLink.push([]);
+        for(var r=0;r<n;r++){
+          var sess=rows[r]+1;
+          for(var c=0;c<4;c++){
+            var gi=cols[c];
+            if(gi===0&&sess===4)continue; // Mindshare Hub has no S4
+            var symbol=(r+c)%n;
+            var li=sym[symbol];
+            bySession[sess][gi]=li;
+            byLink[li].push({gi:gi,sess:sess});
+          }
+        }
+        byLink.forEach(function(arr){arr.sort(function(a,b){return a.sess-b.sess;});});
+        return {links:links,bySession:bySession,byLink:byLink};
+      }
+      function sessTime(sess,gi){return DATA[sess].big[gi][0];}
+      function planText(){
+        if(!planToday)return"";
+        var blocks=[];
+        for(var s=1;s<=4;s++){
+          var rows=[];
+          BIG.forEach(function(gname,gi){
+            var li=planToday.bySession[s]?planToday.bySession[s][gi]:null;
+            if(li==null)return;
+            rows.push(gname+" == "+sessTime(s,gi)+" ==> "+planToday.links[li]);
+          });
+          if(rows.length)blocks.push(rows.join("\n"));
+        }
+        return blocks.join("\n\n");
+      }
+      var COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      var LS_SUB="engagement-submitted-v1";
+      var subStore={};
+      try{subStore=JSON.parse(localStorage.getItem(LS_SUB)||"{}")||{};}catch(e){subStore={};}
+      function subKey(sess,gi){return "s"+sess+"-g"+gi;}
+      function isSubmitted(sess,gi){var m=subStore[todayKey]||{};return !!m[subKey(sess,gi)];}
+      function markSubmitted(sess,gi){
+        if(!subStore[todayKey])subStore[todayKey]={};
+        subStore[todayKey][subKey(sess,gi)]=true;
+        var keep={};for(var off=0;off<7;off++)keep[dhakaKey(off)]=true;
+        Object.keys(subStore).forEach(function(k){if(!keep[k])delete subStore[k];});
+        try{localStorage.setItem(LS_SUB,JSON.stringify(subStore));}catch(e){}
+      }
+      function clearSubmitted(){delete subStore[todayKey];try{localStorage.setItem(LS_SUB,JSON.stringify(subStore));}catch(e){}}
+      function renderPlan(){
+        var box=document.getElementById("trPlan");
+        if(!planToday||!planToday.links.length){box.style.display="none";box.innerHTML="";return;}
+        var html='<div class="tr-plan-head"><b>Today\'s Distribution</b><button type="button" class="tr-copy-all" id="trCopyPlan">Copy Full Plan</button></div>';
+        for(var s=1;s<=4;s++){
+          var rows=[];
+          BIG.forEach(function(gname,gi){
+            var li=planToday.bySession[s]?planToday.bySession[s][gi]:null;
+            if(li==null)return;
+            var done=isSubmitted(s,gi);
+            var url=planToday.links[li];
+            rows.push('<div class="tr-plan-line'+(done?" submitted":"")+'"><span class="tr-line-text"><b>'+esc(gname)+'</b> == '+esc(sessTime(s,gi))+' ==&gt; '+esc(url)+'</span><button type="button" class="tr-copy-one" data-url="'+esc(url)+'" title="Copy link"'+(done?" disabled":"")+'>'+COPY_SVG+'</button><button type="button" class="tr-tick'+(done?" done":"")+'" data-sess="'+s+'" data-gi="'+gi+'"'+(done?" disabled":"")+'>'+(done?"✓ Submitted":"✓")+'</button></div>');
+          });
+          if(rows.length)html+='<div class="tr-link-block">'+rows.join("")+'</div>';
+        }
+        var missingMind=planToday.links.some(function(_,li){return !planToday.byLink[li].some(function(a){return a.gi===0;});});
+        if(missingMind)html+='<div class="tr-plan-note">Note: Mindshare Hub has no Session 4, so one link won\'t go to Mindshare Hub today.</div>';
+        else if(planToday.links.length<4)html+='<div class="tr-plan-note">Note: '+planToday.links.length+' links, so only Session 1–'+planToday.links.length+' are used — Session 4 (12 AM) appears only with 4 links.</div>';
+        box.innerHTML=html;
+        box.style.display="flex";
+      }
+      function trRowHint(sessNum,kind,idx){
+        if(kind!=="big"||!planToday)return"";
+        var m=planToday.bySession[sessNum];if(!m)return"";
+        var li=m[idx];if(li==null)return"";
+        return '<span class="tr-row-hint">→ Link '+(li+1)+'</span>';
+      }
+      function fallbackCopy(t){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
+      function copyText(t,btn,doneLabel){
+        function done(){if(!btn)return;var o=btn.textContent;btn.textContent=doneLabel||"Copied ✓";setTimeout(function(){btn.textContent=o;},1200);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done();});}
+        else{fallbackCopy(t);done();}
+      }
+      function copyPlain(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){fallbackCopy(t);});}else{fallbackCopy(t);}}
+      document.getElementById("trCount").addEventListener("change",function(){document.getElementById("trCount").value=trCount();renderFields();});
+      document.getElementById("trAssignBtn").addEventListener("click",function(){
+        var links=readLinks();
+        if(!links.length){setHint("Add the links first.");return;}
+        planToday=buildPlan(links);
+        savePlan();clearSubmitted();renderPlan();
+        setHint("Distribution done — see below which link goes to which group and when.");
+      });
+      document.getElementById("trClearPlan").addEventListener("click",function(){
+        planToday=null;savePlan();clearSubmitted();renderPlan();setHint("Cleared — add new links.");
+      });
+      document.getElementById("trPlan").addEventListener("click",function(e){
+        var b=e.target.closest?e.target.closest("#trCopyPlan"):null;
+        if(b){copyText(planText(),b);return;}
+        var cp=e.target.closest?e.target.closest(".tr-copy-one"):null;
+        if(cp&&!cp.disabled){copyPlain(cp.getAttribute("data-url"));cp.classList.add("copied");setTimeout(function(){cp.classList.remove("copied");},1200);return;}
+        var tk=e.target.closest?e.target.closest(".tr-tick"):null;
+        if(tk&&!tk.disabled){markSubmitted(parseInt(tk.getAttribute("data-sess"),10),parseInt(tk.getAttribute("data-gi"),10));renderPlan();}
+      });
+      renderFields();
+      if(planToday&&planToday.links.length){
+        document.getElementById("trCount").value=planToday.links.length;
+        renderFields();
+        document.getElementById("trFields").querySelectorAll("input").forEach(function(inp,i){inp.value=planToday.links[i]||"";});
+      }
+      renderPlan();
       render();setInterval(render,1000);
     </script>
   </body>
