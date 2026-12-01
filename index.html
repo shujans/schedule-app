@@ -239,12 +239,15 @@
       .tr-title{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:clamp(13px,2vh,17px);text-transform:uppercase;letter-spacing:.4px}
       .tr-sub{font-weight:700;font-size:12px;color:#7dd3fc}
       .tr-clear{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.20);color:#c9c9da;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
-      .tr-count{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
-      .tr-count input{width:64px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.20);border-radius:8px;color:var(--ink);padding:5px 8px;font-family:inherit;font-size:14px;font-weight:700;outline:none;text-align:center}
-      .tr-count input:focus{border-color:#38bdf8}
+      .tr-count{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;flex-wrap:wrap}
+      .tr-step{font-size:13.5px;font-weight:700}
+      .tr-count-btns{display:flex;gap:6px;flex-wrap:wrap}
+      .tr-count-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.25);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+      .tr-count-btn.sel{background:linear-gradient(90deg,#7c3aed,#c026d3);border-color:#c084fc;color:#fff;box-shadow:0 0 10px rgba(168,85,247,.45)}
+      .tr-step2{font-size:13.5px;font-weight:700}
       .tr-fields{display:flex;flex-direction:column;gap:5px}
       .tr-field{display:flex;align-items:center;gap:8px}
-      .tr-field label{flex:none;width:52px;font-size:13px;font-weight:700;color:#7dd3fc;white-space:nowrap}
+      .tr-dot{width:10px;height:10px;border-radius:50%;flex:none}
       .tr-field input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.20);border-radius:8px;color:var(--ink);padding:6px 9px;font-family:inherit;font-size:13px;font-weight:600;outline:none}
       .tr-field input:focus{border-color:#38bdf8}
       .tr-field input::placeholder{color:#8b8ba3}
@@ -312,12 +315,18 @@
           <div class="tr-head">
             <span class="tr-title">Link Tracker</span>
             <span class="tr-sub">Today's Link Distribution</span>
-            <button type="button" class="tr-clear" id="trClearPlan">Clear</button>
+            <button type="button" class="tr-clear" id="trClearPlan">Clear today</button>
           </div>
           <div class="tr-count">
-            <label for="trCount">How many links today?</label>
-            <input id="trCount" type="number" min="1" max="4" value="2" />
+            <span class="tr-step">Step 1 · How many links today?</span>
+            <span class="tr-count-btns" id="trCountBtns">
+              <button type="button" class="tr-count-btn" data-n="1">1 link</button>
+              <button type="button" class="tr-count-btn" data-n="2">2 links</button>
+              <button type="button" class="tr-count-btn" data-n="3">3 links</button>
+              <button type="button" class="tr-count-btn" data-n="4">4 links</button>
+            </span>
           </div>
+          <div class="tr-step2">Step 2 · Paste your links</div>
           <div class="tr-fields" id="trFields"></div>
           <div class="tr-actions">
             <button type="button" class="tr-assign" id="trAssignBtn">Distribute</button>
@@ -377,7 +386,7 @@
       function pad(x){return(x<10?"0":"")+x;}
       function clockStr(d){var h12=d.h%12;if(h12===0)h12=12;return h12+":"+pad(d.m)+":"+pad(d.s)+" "+(d.h>=12?"PM":"AM");}
       function render(){
-        var d=dhakaNow();var dk=dhakaKey(0);if(dk!==todayKey){todayKey=dk;if(!store[todayKey])store[todayKey]={};CHECKS=store[todayKey];planToday=planStore[todayKey]||null;document.getElementById("trCount").value=planToday?planToday.links.length:2;renderFields();if(planToday)document.getElementById("trFields").querySelectorAll("input").forEach(function(inp,i){inp.value=planToday.links[i]||"";});renderPlan();}
+        var d=dhakaNow();var dk=dhakaKey(0);if(dk!==todayKey){todayKey=dk;if(!store[todayKey])store[todayKey]={};CHECKS=store[todayKey];planToday=planStore[todayKey]||null;setCount(planToday?planToday.links.length:2);if(planToday)document.getElementById("trFields").querySelectorAll("input").forEach(function(inp,i){inp.value=planToday.links[i]||"";});renderPlan();}
         var act=activeSession(d.min);if(!manual)selected=act;if(selected===null)selected=act;
         document.getElementById("clock").textContent=clockStr(d);
         document.getElementById("liveBanner").textContent="Session "+act+" LIVE · "+WINDOWS[act];
@@ -428,15 +437,17 @@
       function savePlan(){planStore[todayKey]=planToday;try{localStorage.setItem(LS_PLAN,JSON.stringify(planStore));}catch(e){}}
       function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
       function setHint(t){document.getElementById("trHint").textContent=t;}
-      function trCount(){var v=parseInt(document.getElementById("trCount").value,10);if(isNaN(v)||v<1)v=1;if(v>4)v=4;return v;}
+      var linkCount=2;
+      var LINK_COLORS=["#38bdf8","#f472b6","#facc15","#4ade80"];
+      function setCount(n){if(n<1)n=1;if(n>4)n=4;linkCount=n;document.getElementById("trCountBtns").querySelectorAll(".tr-count-btn").forEach(function(b){b.classList.toggle("sel",parseInt(b.getAttribute("data-n"),10)===n);});renderFields();}
       function renderFields(){
-        var n=trCount();
+        var n=linkCount;
         var box=document.getElementById("trFields");
         var old=[];
         box.querySelectorAll("input").forEach(function(inp){old.push(inp.value);});
         var html="";
         for(var i=0;i<n;i++){
-          html+='<div class="tr-field"><label>Link '+(i+1)+'</label><input type="text" data-i="'+i+'" placeholder="Paste X link" value="'+esc(old[i]||"")+'" /></div>';
+          html+='<div class="tr-field"><span class="tr-dot" style="background:'+LINK_COLORS[i]+'"></span><input type="text" data-i="'+i+'" placeholder="Paste X link" value="'+esc(old[i]||"")+'" /></div>';
         }
         box.innerHTML=html;
       }
@@ -535,7 +546,7 @@
         else{fallbackCopy(t);done();}
       }
       function copyPlain(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){fallbackCopy(t);});}else{fallbackCopy(t);}}
-      document.getElementById("trCount").addEventListener("change",function(){document.getElementById("trCount").value=trCount();renderFields();});
+      document.getElementById("trCountBtns").addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".tr-count-btn"):null;if(!b)return;setCount(parseInt(b.getAttribute("data-n"),10));clearSubmitted();renderPlan();});
       document.getElementById("trAssignBtn").addEventListener("click",function(){
         var links=readLinks();
         if(!links.length){setHint("Add the links first.");return;}
@@ -556,8 +567,7 @@
       });
       renderFields();
       if(planToday&&planToday.links.length){
-        document.getElementById("trCount").value=planToday.links.length;
-        renderFields();
+        setCount(planToday.links.length);
         document.getElementById("trFields").querySelectorAll("input").forEach(function(inp,i){inp.value=planToday.links[i]||"";});
       }
       renderPlan();
